@@ -1,3 +1,5 @@
+import { inject } from '@vercel/analytics';
+
 import { Engine } from './core/engine.js';
 import { createConfig } from './core/config.js';
 
@@ -15,6 +17,9 @@ import { AudioSystem } from './audio/index.js';
 
 import { installShotApi } from './dev/shots.js';
 import { prewarm } from './core/prewarm.js';
+
+// Initialize Vercel Analytics
+inject();
 
 const params = new URLSearchParams(location.search);
 const capture = params.get('capture') === '1';
